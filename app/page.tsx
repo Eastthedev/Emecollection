@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { Footer } from "@/components/footer"
@@ -8,6 +11,39 @@ import { Textarea } from "@/components/ui/textarea"
 import { Calendar, Scissors, Sparkles, Users } from "lucide-react"
 
 export default function HomePage() {
+  interface FormData {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    service: string;
+    date: string;
+    message: string;
+  }
+
+  const [formData, setFormData] = useState<FormData>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    service: "Custom Suit",
+    date: "",
+    message: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // TODO: Handle form submission
+    console.log("Form submitted:", formData);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.id]: e.target.value,
+    }));
+  };
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -45,7 +81,7 @@ export default function HomePage() {
               <div className="space-y-4">
                 <div className="aspect-[3/4] rounded-lg overflow-hidden">
                   <img
-                    src="/african-artisan-working-on-traditional-textiles.jpg"
+                    src="/african-print-dress-contemporary-fashion.jpg"
                     alt="Artisan craftsmanship"
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
                   />
@@ -222,19 +258,33 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <form className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="firstName" className="block text-sm font-medium text-foreground mb-2">
                       First Name
                     </label>
-                    <Input id="firstName" placeholder="John" className="bg-background" />
+                    <Input
+                      id="firstName"
+                      placeholder="John"
+                      className="bg-background"
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      required
+                    />
                   </div>
                   <div>
                     <label htmlFor="lastName" className="block text-sm font-medium text-foreground mb-2">
                       Last Name
                     </label>
-                    <Input id="lastName" placeholder="Doe" className="bg-background" />
+                    <Input
+                      id="lastName"
+                      placeholder="Doe"
+                      className="bg-background"
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      required
+                    />
                   </div>
                 </div>
 
@@ -242,14 +292,30 @@ export default function HomePage() {
                   <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
                     Email
                   </label>
-                  <Input id="email" type="email" placeholder="john@example.com" className="bg-background" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    className="bg-background"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div>
                   <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
                     Phone Number
                   </label>
-                  <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" className="bg-background" />
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="+1 (555) 000-0000"
+                    className="bg-background"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div>
@@ -259,6 +325,8 @@ export default function HomePage() {
                   <select
                     id="service"
                     className="w-full px-4 py-2 rounded-md border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    value={formData.service}
+                    onChange={handleChange}
                   >
                     <option>Custom Suit</option>
                     <option>Custom Dress</option>
@@ -271,7 +339,14 @@ export default function HomePage() {
                   <label htmlFor="date" className="block text-sm font-medium text-foreground mb-2">
                     Preferred Date
                   </label>
-                  <Input id="date" type="date" className="bg-background" />
+                  <Input
+                    id="date"
+                    type="date"
+                    className="bg-background"
+                    value={formData.date}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div>
@@ -283,6 +358,9 @@ export default function HomePage() {
                     placeholder="Tell us about your vision..."
                     rows={4}
                     className="bg-background"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
                   />
                 </div>
 

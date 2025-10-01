@@ -86,28 +86,28 @@ export default function CartPage() {
                 <div className="space-y-4 mb-6">
                   <div className="flex justify-between text-base">
                     <span className="text-muted-foreground">Subtotal</span>
-                    <span className="font-medium text-foreground">${cartTotal.toFixed(2)}</span>
+                    <span className="font-medium text-foreground">₦{(cartTotal * 1200).toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-base">
                     <span className="text-muted-foreground">Shipping</span>
                     <span className="font-medium text-foreground">
-                      {shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`}
+                      {shipping === 0 ? "FREE" : `₦${(shipping * 1200).toFixed(2)}`}
                     </span>
                   </div>
                   {shipping === 0 && <p className="text-sm text-primary">You've qualified for free shipping!</p>}
                   {shipping > 0 && (
                     <p className="text-sm text-muted-foreground">
-                      Add ${(100 - cartTotal).toFixed(2)} more for free shipping
+                      Add ₦{((100 - cartTotal) * 1200).toFixed(2)} more for free shipping
                     </p>
                   )}
                   <div className="flex justify-between text-base">
                     <span className="text-muted-foreground">Tax (8%)</span>
-                    <span className="font-medium text-foreground">${tax.toFixed(2)}</span>
+                    <span className="font-medium text-foreground">₦{(tax * 1200).toFixed(2)}</span>
                   </div>
                   <div className="border-t border-border pt-4">
                     <div className="flex justify-between text-lg">
                       <span className="font-semibold text-foreground">Total</span>
-                      <span className="font-bold text-primary">${total.toFixed(2)}</span>
+                      <span className="font-bold text-primary">₦{(total * 1200).toFixed(2)}</span>
                     </div>
                   </div>
                 </div>
@@ -128,7 +128,7 @@ export default function CartPage() {
                   </div>
                   <div className="flex items-start gap-2">
                     <span>✓</span>
-                    <span>Free shipping on orders over $100</span>
+                    <span>Free shipping on orders over ₦120,000</span>
                   </div>
                 </div>
               </div>

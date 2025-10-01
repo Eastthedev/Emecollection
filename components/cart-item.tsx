@@ -39,7 +39,7 @@ export function CartItem({ item }: CartItemProps) {
             </Button>
           </div>
           {item.size && <p className="text-sm text-muted-foreground">Size: {item.size}</p>}
-          <p className="text-base font-semibold text-primary mt-2">${item.price.toFixed(2)}</p>
+          <p className="text-base font-semibold text-primary mt-2">₦{(item.price * 1200).toFixed(2)}</p>
         </div>
 
         {/* Quantity Controls */}
@@ -64,7 +64,7 @@ export function CartItem({ item }: CartItemProps) {
               <Plus className="h-3 w-3" />
             </Button>
           </div>
-          <p className="text-sm font-semibold text-foreground">Subtotal: ${(item.price * item.quantity).toFixed(2)}</p>
+          <p className="text-sm font-semibold text-foreground">Subtotal: ₦{(item.price * item.quantity * 1200).toFixed(2)}</p>
         </div>
       </div>
     </div>

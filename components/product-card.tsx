@@ -58,7 +58,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <h3 className="text-base font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {product.name}
           </h3>
-          <p className="text-lg font-bold text-primary">${product.price.toFixed(2)}</p>
+          <p className="text-lg font-bold text-primary">₦{(product.price * 1200).toFixed(2)}</p>
         </div>
       </div>
     </Link>

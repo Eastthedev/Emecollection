@@ -50,7 +50,7 @@ export default function AboutPage() {
             <div className="order-1 lg:order-2">
               <div className="aspect-[4/5] rounded-lg overflow-hidden">
                 <img
-                  src="/african-artisan-working-on-traditional-textiles.jpg"
+                  src="/african-print-shirt-contemporary-menswear.jpg"
                   alt="African artisan at work"
                   className="w-full h-full object-cover"
                 />

@@ -72,7 +72,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
         <div>
           <p className="text-sm text-muted-foreground uppercase tracking-wide mb-2">{product.category}</p>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{product.name}</h1>
-          <p className="text-3xl font-bold text-primary">${product.price.toFixed(2)}</p>
+          <p className="text-3xl font-bold text-primary">₦{(product.price * 1200).toFixed(2)}</p>
         </div>
 
         <div className="border-t border-border pt-6">
@@ -174,7 +174,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <div>
             <h3 className="font-semibold text-foreground mb-2">Shipping & Returns</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• Free shipping on orders over $100</li>
+              <li>• Free shipping on orders over ₦120,000</li>
               <li>• 30-day return policy</li>
               <li>• Ships within 2-3 business days</li>
             </ul>
